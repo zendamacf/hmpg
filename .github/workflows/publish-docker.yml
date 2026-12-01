@@ -3,7 +3,7 @@ name: Publish Docker image
 on:
   push:
     tags:
-      - 'v*'
+      - "v*"
 
 concurrency:
   group: hmpg-publish-docker

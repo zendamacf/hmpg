@@ -8,7 +8,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U hmpg -d hmpg']
+      test: [ "CMD-SHELL", "pg_isready -U hmpg -d hmpg" ]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -31,12 +31,12 @@ services:
       HOST: 0.0.0.0
       PORT: 3000
     ports:
-      - '${APP_PORT:-3000}:3000'
+      - "${APP_PORT:-3000}:3000"
     restart: unless-stopped
     healthcheck:
       test:
         [
-          'CMD-SHELL',
+          "CMD-SHELL",
           'node -e "fetch(\"http://127.0.0.1:3000/health\").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"',
         ]
       interval: 10s
@@ -46,7 +46,7 @@ services:
 
   cron:
     image: alpine:3.20
-    profiles: ['production']
+    profiles: [ "production" ]
     depends_on:
       app:
         condition: service_healthy
@@ -56,7 +56,7 @@ services:
       - ./docker/cron-refresh.sh:/usr/local/bin/cron-refresh.sh:ro
       - ./docker/crontab:/etc/cron.schedule:ro
       - ./docker/cron-entrypoint.sh:/usr/local/bin/cron-entrypoint.sh:ro
-    entrypoint: ['/bin/sh', '/usr/local/bin/cron-entrypoint.sh']
+    entrypoint: [ "/bin/sh", "/usr/local/bin/cron-entrypoint.sh" ]
     restart: unless-stopped
 
 volumes:
