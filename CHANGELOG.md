@@ -1,5 +1,13 @@
 # hmpg
 
+## 2.0.1
+
+### Patch Changes
+
+- b3dfc91: Updated drizzle-orm, pino, postgres, @biomejs/biome, @sveltejs/adapter-node, @types/node, @vitest/coverage-v8, jsdom, pino-pretty, svelte, svelte-check, vite, vitest (version-update:semver-major).
+- 1c52274: Updated glob from 14.0.4 to 14.0.7 (version-update:semver-patch).
+- 0336ec6: Updated minimatch from 11.0.5 to 11.0.10 (version-update:semver-patch).
+
 ## 2.0.0
 
 ### Major Changes
